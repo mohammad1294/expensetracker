@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Expense Tracker{% endblock %}
+
+{% block extra_styles %}
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    background: radial-gradient(ellipse at 50% 0%, #2d1b6940 0%, transparent 70%);
+}
+
+.hero-icon {
+    font-size: 64px;
+    margin-bottom: 24px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff 40%, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 480px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 72px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 700px;
+    width: 100%;
+}
+
+.feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+}
+
+.feature-card .icon { font-size: 32px; margin-bottom: 14px; }
+.feature-card h3    { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.feature-card p     { font-size: 13px; color: var(--muted); line-height: 1.5; }
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-icon">💰</div>
+    <h1>Expense Tracker</h1>
+    <p>Track your expenses, manage your budget, and gain insights into your spending habits.</p>
+    <div class="hero-buttons">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Sign In</a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline">Create Account</a>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>Track Expenses</h3>
+            <p>Add and categorize your expenses easily</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📈</div>
+            <h3>View Reports</h3>
+            <p>Visualize spending with interactive charts</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🔒</div>
+            <h3>Secure</h3>
+            <p>Your data is safe and encrypted</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

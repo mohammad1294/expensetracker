@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Expense Tracker{% endblock %}</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #ffffff;
+            --surface: #f8f9fa;
+            --card: #ffffff;
+            --border: #dee2e6;
+            --accent: #007bff;
+            --accent2: #0056b3;
+            --green: #28a745;
+            --red: #dc3545;
+            --yellow: #ffc107;
+            --text: #212529;
+            --muted: #6c757d;
+            --radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a { color: var(--accent2); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .flash-messages {
+            position: fixed;
+            top: 20px; right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .flash {
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+            max-width: 320px;
+        }
+
+        .flash.success { background: #065f46; border: 1px solid var(--green); color: #6ee7b7; }
+        .flash.error   { background: #7f1d1d; border: 1px solid var(--red);   color: #fca5a5; }
+
+        @keyframes slideIn {
+            from { transform: translateX(40px); opacity: 0; }
+            to   { transform: translateX(0);    opacity: 1; }
+        }
+
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent2);
+        }
+
+        .nav-links { display: flex; gap: 16px; align-items: center; }
+        .nav-links a { color: var(--muted); font-size: 14px; }
+        .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover { background: var(--accent2); text-decoration: none; color: #fff; }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover { background: var(--card); text-decoration: none; }
+
+        .btn-danger {
+            background: transparent;
+            border: 1px solid #7f1d1d;
+            color: var(--red);
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+        .btn-danger:hover { background: #7f1d1d33; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+
+        {% block extra_styles %}{% endblock %}
+    </style>
+</head>
+<body>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    <script>
+      setTimeout(() => {
+        document.querySelectorAll('.flash').forEach(el => el.style.opacity = '0');
+      }, 3500);
+    </script>
+  {% endif %}
+{% endwith %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}{% endblock %}
+
+<footer style="text-align: center; padding: 20px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 40px;">
+    Made with <a href="https://replit.com" target="_blank" style="color: var(--accent);">Replit</a>
+</footer>
+
+</body>
+</html>
